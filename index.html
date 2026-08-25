@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Week 2 Assignment — Dart Practice</title>
+<title>Lab 2 — Dart Practice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cambria:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -176,8 +176,8 @@
 <div class="wrap">
 
   <header>
-    <div class="eyebrow">CSE 410 · Mobile Computing · Week 2</div>
-    <h1>Assignment: Dart Practice</h1>
+    <div class="eyebrow">CSE 410 · Mobile Computing · Week 2 · Lab 2</div>
+    <h1>Lab 2: Dart Practice</h1>
     <p>Three small, connected Dart programs, written in DartPad — no installation required. This directly reinforces variables, null safety, functions, and classes from this week's lecture.</p>
   </header>
 
@@ -236,25 +236,21 @@ void main() {
   </div>
 
   <div class="card">
-    <h2>Grading Rubric</h2>
+    <h2>Grading Rubric — Lab 2 (3 points)</h2>
     <table>
       <thead>
         <tr><th>#</th><th>Criterion</th><th>Points</th></tr>
       </thead>
       <tbody>
-        <tr><td>1</td><td>Task 1 — average function works correctly on the sample input</td><td class="pts">1</td></tr>
-        <tr><td>2</td><td>Task 2 — Student class has all three required fields</td><td class="pts">1</td></tr>
-        <tr><td>3</td><td>Task 2 — constructor correctly assigns all fields</td><td class="pts">1</td></tr>
-        <tr><td>4</td><td>Task 2 — calculateGPA() returns the correct average</td><td class="pts">2</td></tr>
-        <tr><td>5</td><td>Task 3 — list of students correctly constructed (2+ instances)</td><td class="pts">1</td></tr>
-        <tr><td>6</td><td>Task 3 — loop correctly prints each student's name and GPA</td><td class="pts">1.5</td></tr>
-        <tr><td>7</td><td>Code quality — reasonable naming, no leftover errors</td><td class="pts">1</td></tr>
-        <tr><td>8</td><td>GitHub submission — pushed with a clear commit + screenshots</td><td class="pts">1.5</td></tr>
+        <tr><td>1</td><td>Task 1 — average function works correctly, pushed as task1.dart</td><td class="pts">1</td></tr>
+        <tr><td>2</td><td>Task 2 — Student class (fields, constructor, calculateGPA()), pushed as task2.dart</td><td class="pts">1</td></tr>
+        <tr><td>3</td><td>Task 3 — list of students + loop correctly prints name and GPA, pushed as task3.dart</td><td class="pts">1</td></tr>
       </tbody>
       <tfoot>
-        <tr><td></td><td>Total</td><td class="pts">10</td></tr>
+        <tr><td></td><td>Total</td><td class="pts">3</td></tr>
       </tfoot>
     </table>
+    <div class="hint" style="margin-top:14px;"><b>Per task, full credit means:</b> the code runs correctly and produces the expected output, it's saved as its own file inside your week02 folder, and it's actually pushed to GitHub.</div>
   </div>
 
   <div class="submit-card">
@@ -263,7 +259,7 @@ void main() {
       <li>
         <div>
           <strong>Push your code to GitHub</strong>
-          <p>Copy your final DartPad code for all three tasks into your repository (plain <code>.dart</code> files are fine), then commit and push.</p>
+          <p>Copy your final DartPad code for all three tasks into your week02 folder (task1.dart, task2.dart, task3.dart), then commit and push.</p>
         </div>
       </li>
       <li>
@@ -274,14 +270,34 @@ void main() {
       </li>
       <li>
         <div>
-          <strong>Go to the Week 2 assignment on Canvas</strong>
+          <strong>Make sure your instructor can actually open your repository</strong>
+          <p>Your repository can be <b>public</b> or <b>private</b> — either is fine — but your instructor must be able to access it. Choose ONE of these two options:</p>
+        </div>
+      </li>
+    </ul>
+
+    <div style="display:flex; gap:16px; margin:4px 0 20px; flex-wrap:wrap;">
+      <div style="flex:1; min-width:220px; background:rgba(255,255,255,0.06); border-radius:12px; padding:16px 18px;">
+        <div style="font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#7FD8CE; margin-bottom:8px;">Option A — Make it Public</div>
+        <p style="margin:0; color:#DCE7EC; font-size:13.5px;">Go to Settings → General → Danger Zone → Change repository visibility → Public. Then just share the repository link — no further setup needed.</p>
+      </div>
+      <div style="flex:1; min-width:220px; background:rgba(255,255,255,0.06); border-radius:12px; padding:16px 18px;">
+        <div style="font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:#7FD8CE; margin-bottom:8px;">Option B — Keep it Private</div>
+        <p style="margin:0; color:#DCE7EC; font-size:13.5px;">Go to Settings → Collaborators → Add people. Enter your instructor's exact email — <b>sahar.sinenemehdoui@midway.edu</b> — and send the invite.</p>
+      </div>
+    </div>
+
+    <ul class="submit-steps" style="counter-reset: step 3;">
+      <li>
+        <div>
+          <strong>Go to the Lab 2 announcement on Canvas</strong>
           <p>Paste your GitHub repository link, and attach your three screenshots directly to the submission.</p>
         </div>
       </li>
       <li>
         <div>
           <strong>Submit</strong>
-          <p>Double-check your repository link is not private in a way that blocks access before submitting.</p>
+          <p>Before submitting, double-check your instructor can actually open the link — either it's public, or the collaborator invite has been sent.</p>
         </div>
       </li>
     </ul>
@@ -291,13 +307,15 @@ void main() {
       <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Task 1 code pushed, with a screenshot of the output</label></div>
       <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Task 2 code pushed, with a screenshot of the output</label></div>
       <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Task 3 code pushed, with a screenshot of the output</label></div>
+      <div class="check-item"><input type="checkbox" id="c5"><label for="c5">Repository is public, OR instructor added as a collaborator</label></div>
       <div class="check-item"><input type="checkbox" id="c4"><label for="c4">GitHub link and screenshots submitted on Canvas</label></div>
     </div>
   </div>
 
-  <footer>CSE 410 &middot; Mobile Computing &middot; Week 2 Assignment</footer>
+  <footer>CSE 410 &middot; Mobile Computing &middot; Lab 2</footer>
 
 </div>
+
 
 </body>
 </html>
