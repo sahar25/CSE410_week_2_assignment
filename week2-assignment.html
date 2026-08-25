@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Week 2 Assignment — Dart Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cambria:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --dark:#21295C;
+    --primary:#065A82;
+    --secondary:#1C7293;
+    --bg:#F3F7F9;
+    --card:#FFFFFF;
+    --text:#23303B;
+    --muted:#6B7A85;
+    --code-bg:#0E2233;
+    --code-text:#BFEFEA;
+    --amber-bg:#FFF6E5;
+    --amber-text:#8A6212;
+    --ok:#1E8A5F;
+    --border:#DCE7EC;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+  }
+  .wrap{ max-width:840px; margin:0 auto; padding:48px 24px 80px; }
+
+  header{
+    background:linear-gradient(160deg, var(--dark), #2E3B73);
+    border-radius:18px;
+    padding:40px 36px;
+    color:#fff;
+    margin-bottom:32px;
+    position:relative;
+    overflow:hidden;
+  }
+  header::after{
+    content:"";
+    position:absolute; top:-60px; right:-60px;
+    width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, rgba(28,114,147,0.55), transparent 70%);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; letter-spacing:0.18em; text-transform:uppercase;
+    color:#7FD8CE; margin-bottom:10px; position:relative;
+  }
+  header h1{
+    font-family:'Cambria', serif;
+    font-size:34px; margin:0 0 10px; position:relative;
+  }
+  header p{
+    margin:0; color:#C7D9E0; font-size:15.5px; max-width:520px; position:relative;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:28px 30px;
+    margin-bottom:24px;
+  }
+  .card h2{
+    font-family:'Cambria', serif;
+    color:var(--dark);
+    font-size:22px;
+    margin:0 0 6px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .task-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:50%;
+    background:var(--primary); color:#fff;
+    font-family:'IBM Plex Mono', monospace; font-size:14px; font-weight:600;
+    flex-shrink:0;
+  }
+  .card .sub{ color:var(--muted); font-size:13.5px; margin-bottom:18px; }
+
+  pre{
+    background:var(--code-bg);
+    color:var(--code-text);
+    border-radius:10px;
+    padding:18px 20px;
+    overflow-x:auto;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    line-height:1.55;
+    margin:0 0 16px;
+  }
+  .hint{
+    background:#EAF3F5;
+    border-radius:10px;
+    padding:14px 16px;
+    font-size:13.5px;
+    color:var(--text);
+  }
+  .hint b{ color:var(--secondary); }
+
+  .overview-list{ margin:0; padding-left:20px; }
+  .overview-list li{ margin-bottom:8px; }
+
+  table{
+    width:100%; border-collapse:collapse; font-size:14px;
+  }
+  th, td{
+    text-align:left; padding:10px 12px; border-bottom:1px solid var(--border);
+  }
+  th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  td.pts{ font-family:'IBM Plex Mono', monospace; font-weight:600; color:var(--primary); white-space:nowrap; }
+  tfoot td{ border-bottom:none; border-top:2px solid var(--dark); font-weight:700; padding-top:14px; }
+  tfoot td.pts{ color:var(--dark); }
+
+  .submit-card{
+    background:linear-gradient(160deg, var(--dark), #2E3B73);
+    color:#fff;
+    border-radius:14px;
+    padding:30px 32px;
+  }
+  .submit-card h2{ font-family:'Cambria', serif; font-size:22px; margin:0 0 16px; color:#fff; }
+  .submit-steps{ list-style:none; margin:0; padding:0; counter-reset:step; }
+  .submit-steps li{
+    counter-increment:step;
+    display:flex; gap:14px; margin-bottom:16px; align-items:flex-start;
+  }
+  .submit-steps li::before{
+    content:counter(step);
+    flex-shrink:0;
+    width:26px; height:26px; border-radius:50%;
+    background:#7FD8CE; color:var(--dark);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:700; font-size:13px;
+  }
+  .submit-steps strong{ color:#7FD8CE; }
+  .submit-steps p{ margin:2px 0 0; color:#DCE7EC; font-size:14px; }
+
+  .checklist{
+    background:var(--amber-bg);
+    border:1px solid #F0DBA3;
+    border-radius:12px;
+    padding:18px 20px;
+    margin-top:20px;
+  }
+  .checklist-title{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--amber-text); margin-bottom:10px; font-weight:600;
+  }
+  .check-item{ display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:14px; }
+  .check-item input{ width:16px; height:16px; accent-color:var(--ok); cursor:pointer; }
+  .check-item label{ cursor:pointer; }
+
+  footer{
+    text-align:center; color:var(--muted); font-size:12.5px;
+    font-family:'IBM Plex Mono', monospace; margin-top:40px;
+  }
+
+  @media (max-width:600px){
+    header{ padding:28px 22px; }
+    header h1{ font-size:26px; }
+    .card{ padding:22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">CSE 410 · Mobile Computing · Week 2</div>
+    <h1>Assignment: Dart Practice</h1>
+    <p>Three small, connected Dart programs, written in DartPad — no installation required. This directly reinforces variables, null safety, functions, and classes from this week's lecture.</p>
+  </header>
+
+  <div class="card">
+    <h2>Overview</h2>
+    <ul class="overview-list">
+      <li>Work in <a href="https://dartpad.dev" target="_blank" rel="noopener">DartPad</a>, a free browser-based Dart sandbox — nothing to install.</li>
+      <li>Complete all three tasks below. Each one builds on the last.</li>
+      <li>Push your final code to your GitHub repository, with a screenshot of each task's output.</li>
+      <li>Submit your GitHub repository link and your screenshots on Canvas (see the submission steps at the bottom of this page).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="task-num">1</span> Average Function</h2>
+    <div class="sub">Write a function that takes a list of numbers and returns the average.</div>
+    <pre>double average(List&lt;int&gt; values) {
+  // your code here
+}
+
+void main() {
+  print(average([10, 20, 30])); // should print 20.0
+}</pre>
+    <div class="hint"><b>Hint:</b> you'll need a running total, a loop to add up each value, and a division at the end — the same pattern from the lecture's live-coded example.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="task-num">2</span> Student Class</h2>
+    <div class="sub">Build a Student class (name, id, List&lt;double&gt; grades) with a calculateGPA() method.</div>
+    <pre>class Student {
+  // fields: name, id, grades
+
+  // constructor
+
+  double calculateGPA() {
+    // return the average of grades
+  }
+}</pre>
+    <div class="hint"><b>Watch out for:</b> forgetting <code>this.</code> in the constructor (the field never gets set), and mixing up a class-level field with a plain local variable.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="task-num">3</span> Loop & Print</h2>
+    <div class="sub">Loop through a List&lt;Student&gt; and print each student's GPA.</div>
+    <pre>void main() {
+  var students = [
+    Student('Sahar', 1, [3.8, 4.0, 3.6]),
+    Student('Alex', 2, [3.2, 3.5, 3.9]),
+  ];
+
+  for (var s in students) {
+    print('${s.name}: ${s.calculateGPA()}');
+  }
+}</pre>
+    <div class="hint"><b>Tip:</b> this task mostly recombines Task 1's loop with Task 2's class — you shouldn't need to write much brand-new logic here.</div>
+  </div>
+
+  <div class="card">
+    <h2>Grading Rubric</h2>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Criterion</th><th>Points</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Task 1 — average function works correctly on the sample input</td><td class="pts">1</td></tr>
+        <tr><td>2</td><td>Task 2 — Student class has all three required fields</td><td class="pts">1</td></tr>
+        <tr><td>3</td><td>Task 2 — constructor correctly assigns all fields</td><td class="pts">1</td></tr>
+        <tr><td>4</td><td>Task 2 — calculateGPA() returns the correct average</td><td class="pts">2</td></tr>
+        <tr><td>5</td><td>Task 3 — list of students correctly constructed (2+ instances)</td><td class="pts">1</td></tr>
+        <tr><td>6</td><td>Task 3 — loop correctly prints each student's name and GPA</td><td class="pts">1.5</td></tr>
+        <tr><td>7</td><td>Code quality — reasonable naming, no leftover errors</td><td class="pts">1</td></tr>
+        <tr><td>8</td><td>GitHub submission — pushed with a clear commit + screenshots</td><td class="pts">1.5</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td></td><td>Total</td><td class="pts">10</td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="submit-card">
+    <h2>How to Submit</h2>
+    <ul class="submit-steps">
+      <li>
+        <div>
+          <strong>Push your code to GitHub</strong>
+          <p>Copy your final DartPad code for all three tasks into your repository (plain <code>.dart</code> files are fine), then commit and push.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Take a screenshot of each task's output</strong>
+          <p>Three screenshots total — one per task — showing the printed result in DartPad's console.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Go to the Week 2 assignment on Canvas</strong>
+          <p>Paste your GitHub repository link, and attach your three screenshots directly to the submission.</p>
+        </div>
+      </li>
+      <li>
+        <div>
+          <strong>Submit</strong>
+          <p>Double-check your repository link is not private in a way that blocks access before submitting.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="checklist">
+      <div class="checklist-title">Before you submit — quick self-check</div>
+      <div class="check-item"><input type="checkbox" id="c1"><label for="c1">Task 1 code pushed, with a screenshot of the output</label></div>
+      <div class="check-item"><input type="checkbox" id="c2"><label for="c2">Task 2 code pushed, with a screenshot of the output</label></div>
+      <div class="check-item"><input type="checkbox" id="c3"><label for="c3">Task 3 code pushed, with a screenshot of the output</label></div>
+      <div class="check-item"><input type="checkbox" id="c4"><label for="c4">GitHub link and screenshots submitted on Canvas</label></div>
+    </div>
+  </div>
+
+  <footer>CSE 410 &middot; Mobile Computing &middot; Week 2 Assignment</footer>
+
+</div>
+
+</body>
+</html>
